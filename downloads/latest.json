@@ -1,12 +1,12 @@
 {
   "channel": "release",
-  "versionCode": 166,
-  "versionName": "1.2.64-place-keyboard",
+  "versionCode": 167,
+  "versionName": "1.2.65-history-place",
   "minSdk": 26,
-  "apkFile": "szz-mapa-tablet-1.2.64-place-keyboard.apk",
-  "apkUrl": "https://serviszdroju.github.io/Mapa/downloads/szz-mapa-tablet-1.2.64-place-keyboard.apk",
-  "sha256": "67b12e9cd7d51ce8d283599bb0e0d7af4781f530be7c1fd6f86e6b95b073d8da",
-  "sizeBytes": 21702018,
-  "createdAt": "2026-11-26T09:13:52Z",
+  "apkFile": "szz-mapa-tablet-1.2.65-history-place.apk",
+  "apkUrl": "https://serviszdroju.github.io/Mapa/downloads/szz-mapa-tablet-1.2.65-history-place.apk",
+  "sha256": "92f2f515ef19a9839e84226c824adf5bb73fad21d04be5d72e28111664f35aad",
+  "sizeBytes": 21702102,
+  "createdAt": "2026-12-01T10:55:06Z",
   "published": true
 }
