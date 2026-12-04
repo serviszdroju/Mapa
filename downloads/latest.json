@@ -1,12 +1,12 @@
 {
   "channel": "release",
-  "versionCode": 168,
-  "versionName": "1.2.66-keyboard",
+  "versionCode": 169,
+  "versionName": "1.2.67-route-plan",
   "minSdk": 26,
-  "apkFile": "szz-mapa-tablet-1.2.66-keyboard.apk",
-  "apkUrl": "https://serviszdroju.github.io/Mapa/downloads/szz-mapa-tablet-1.2.66-keyboard.apk",
-  "sha256": "f23ba17b70dd2c854589a89298d42248c3b2024e088aa15abb6904b0e5cfaeff",
-  "sizeBytes": 21719266,
-  "createdAt": "2026-12-01T13:35:48Z",
+  "apkFile": "szz-mapa-tablet-1.2.67-route-plan.apk",
+  "apkUrl": "https://serviszdroju.github.io/Mapa/downloads/szz-mapa-tablet-1.2.67-route-plan.apk",
+  "sha256": "5375233d7f54787ce847a6ae8283d0a6a752fb50a81d04d7bf20baf7cb28bc10",
+  "sizeBytes": 21884465,
+  "createdAt": "2026-12-04T15:56:43Z",
   "published": true
 }
