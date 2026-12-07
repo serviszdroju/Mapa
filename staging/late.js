@@ -1410,8 +1410,11 @@ window.szzRestoreNormalDrawerSnapshot = window.szzRestoreNormalDrawerSnapshot ||
     if(!row || !row.id) return;
     try{
       if(typeof deletedSiteIds!=="undefined" && deletedSiteIds && deletedSiteIds.has(row.id)){
+        const ids=await window.deletedSiteRestoreDocIds(row.id);
+        const batch=database.batch();
+        for(const id of ids) batch.delete(database.collection("deletedSites").doc(id));
+        await batch.commit();
         deletedSiteIds.delete(row.id);
-        await database.collection("deletedSites").doc(row.id).delete().catch(()=>{});
       }
     }catch(e){
       console.warn("Nepodařilo se zrušit skrytí otevřeného bodu",e);
