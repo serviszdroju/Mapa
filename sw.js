@@ -1,5 +1,5 @@
 const CACHE_PREFIX = new URL(self.registration.scope).pathname.endsWith("/staging/") ? "astip-szz-staging-" : "astip-szz-";
-const CACHE_VERSION = `${CACHE_PREFIX}v553-production-deletion-key`;
+const CACHE_VERSION = `${CACHE_PREFIX}v555-production-download-bypass`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const TILE_CACHE = "astip-szz-map-tiles-v1";
@@ -336,9 +336,21 @@ function isAppShellRequest(request) {
   }
 }
 
+function isAppDownloadRequest(request) {
+  try {
+    const url = new URL(request.url);
+    const root = new URL("./downloads/", self.registration.scope);
+    return url.origin === root.origin && url.pathname.startsWith(root.pathname);
+  } catch (error) {
+    return false;
+  }
+}
+
 self.addEventListener("fetch", (event) => {
   const {request} = event;
   if (request.method !== "GET") return;
+  // Downloads must go directly to the network. A cached app shell is never an APK.
+  if (isAppDownloadRequest(request)) return;
   if (isMapTileRequest(request)) {
     event.respondWith(cacheFirst(request, TILE_CACHE));
     return;
