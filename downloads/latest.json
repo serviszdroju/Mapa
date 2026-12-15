@@ -1,12 +1,12 @@
 {
   "channel": "release",
-  "versionCode": 170,
-  "versionName": "1.2.68-deletions-download",
+  "versionCode": 171,
+  "versionName": "1.2.69-protocol-schedule",
   "minSdk": 26,
-  "apkFile": "szz-mapa-tablet-1.2.68-deletions-download.apk",
-  "apkUrl": "https://serviszdroju.github.io/Mapa/downloads/szz-mapa-tablet-1.2.68-deletions-download.apk",
-  "sha256": "d615654d6e16a5100a6864ef58b0a82cc9135f02fec0e5880c4d3eb5d59a7091",
-  "sizeBytes": 22048843,
-  "createdAt": "2026-12-10T07:26:43Z",
+  "apkFile": "szz-mapa-tablet-1.2.69-protocol-schedule.apk",
+  "apkUrl": "https://serviszdroju.github.io/Mapa/downloads/szz-mapa-tablet-1.2.69-protocol-schedule.apk",
+  "sha256": "02a6c4a04c36706f4a5825a589edae360b13cc213aca6b0106118bbc0ba03c78",
+  "sizeBytes": 22213109,
+  "createdAt": "2026-12-15T20:58:49Z",
   "published": true
 }
