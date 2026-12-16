@@ -127,6 +127,12 @@ window.szzRestoreNormalDrawerSnapshot = window.szzRestoreNormalDrawerSnapshot ||
       });
     }
     control.dataset.newKey=key;
+    if(options.inputType==="checkbox"){
+      control.value="ano";
+      control.style.width="20px";control.style.height="20px";
+      wrap.style.display="flex";wrap.style.alignItems="center";wrap.style.gap="10px";
+      labelEl.htmlFor=options.id;
+    }
     wrap.append(labelEl,control);
     return wrap;
   }
@@ -162,6 +168,7 @@ window.szzRestoreNormalDrawerSnapshot = window.szzRestoreNormalDrawerSnapshot ||
       newKeyFieldAdd("GPS lon","GPS_lon",{id:"onlyNewGpsLon",placeholder:"16.123456"}),
       newKeyFieldAdd("Popis zdroje","Popis_zdroje",{full:true}),
       newKeyFieldAdd("Výrobní číslo","Zdroj",{full:true}),
+      newKeyFieldAdd("Rozvaděč RPO","Rozvaděč RPO",{full:true,id:"onlyNewRpo",inputType:"checkbox"}),
       newKeyFieldAdd("Kontakt","Kontakt"),
       newKeyFieldAdd("Kraj","Kraj"),
       newKeyFieldAdd("Rok výroby","Rok výroby"),
@@ -196,7 +203,7 @@ window.szzRestoreNormalDrawerSnapshot = window.szzRestoreNormalDrawerSnapshot ||
     const raw={};
     document.querySelectorAll("#newSiteOnlyCard [data-new-key]").forEach(el=>{
       const key=el.dataset.newKey;
-      const val=String(el.value||"").trim();
+      const val=el.type==="checkbox" ? (el.checked ? "ano" : "ne") : String(el.value||"").trim();
       if(!key || !val) return;
       raw[key]=val;
     });
@@ -634,6 +641,7 @@ window.szzRestoreNormalDrawerSnapshot = window.szzRestoreNormalDrawerSnapshot ||
     {label:"Kraj", key:"Kraj", type:"region"},
     {label:"Popis zdroje", key:"Popis_zdroje", full:true},
     {label:"Výrobní číslo", key:"Zdroj"},
+    {label:"Rozvaděč RPO", key:"Rozvaděč RPO", type:"checkbox", full:true},
     {label:"Kontakt", key:"Kontakt"},
     {label:"Rok výroby", key:"Rok výroby"},
     {label:"Číslo nabídky", key:"Číslo nabídky"},
@@ -1185,7 +1193,11 @@ window.szzRestoreNormalDrawerSnapshot = window.szzRestoreNormalDrawerSnapshot ||
     const controlId=spec.gpsAddress ? "fbUnifiedGpsAddress" : "fbUnifiedField"+FB_USER_FIELDS.indexOf(spec);
     const label=fbNode("label",{text:spec.label,attrs:{for:controlId}});
     let control;
-    if(spec.type==="region"){
+    if(spec.type==="checkbox"){
+      control=fbNode("input",{type:"checkbox",value:"ano"});
+      control.style.width="20px";control.style.height="20px";control.style.minHeight="20px";
+      wrap.style.display="flex";wrap.style.alignItems="center";wrap.style.gap="10px";
+    }else if(spec.type==="region"){
       control=fbNode("select",{},regionOptionNodes());
     }else if(spec.type==="period"){
       control=fbNode("select",{},[
@@ -1252,7 +1264,7 @@ window.szzRestoreNormalDrawerSnapshot = window.szzRestoreNormalDrawerSnapshot ||
     ]);
     const body=fbNode("div",{className:"fbUnifiedBody"},[
       section("Místo a kontakt",["Název","Adresa / umístění","Adresa_GPS","Kraj","Kontakt"]),
-      section("Zdroj",["Popis_zdroje","Zdroj","Rok výroby","Číslo nabídky"]),
+      section("Zdroj",["Popis_zdroje","Zdroj","Rozvaděč RPO","Rok výroby","Číslo nabídky"]),
       section("Kontroly a smlouva",["Perioda kontrol","Hlídáme sami termín","Smlouva ano/ne","Záruka"],[
         fbNode("div",{className:"fbUnifiedDates control-dates-strong full"},[
           fbDateBox("control-date-last","Poslední proběhlá kontrola","fbUnifiedLastCheck"),
@@ -1337,7 +1349,7 @@ window.szzRestoreNormalDrawerSnapshot = window.szzRestoreNormalDrawerSnapshot ||
   }
   function getRaw(){
     ensurePanel(); const raw={};
-    document.querySelectorAll("#fbUnifiedPanel [data-fb-key]").forEach(el=>{const k=el.getAttribute("data-fb-key"); const v=val(el.value); if(v) raw[k]=v;});
+    document.querySelectorAll("#fbUnifiedPanel [data-fb-key]").forEach(el=>{const k=el.getAttribute("data-fb-key"); const v=el.type==="checkbox" ? (el.checked ? "ano" : "ne") : val(el.value); if(v) raw[k]=v;});
     if(raw["Adresa / umístění"] && !raw["Název"]) raw["Název"]=raw["Adresa / umístění"];
     raw["Hlídáme sami termín"]=yesNo(raw["Hlídáme sami termín"],"ne");
     if(typeof window.applyWatchSelfAliases==="function") window.applyWatchSelfAliases(raw, raw["Hlídáme sami termín"]);
@@ -2215,7 +2227,7 @@ window.szzRestoreNormalDrawerSnapshot = window.szzRestoreNormalDrawerSnapshot ||
   }
   function clearForm(silent=false){
     if(!silent)window.clearSzzWorkingDraft?.("point");
-    document.querySelectorAll("#fbUnifiedPanel [data-fb-key]").forEach(el=>el.value="");
+    document.querySelectorAll("#fbUnifiedPanel [data-fb-key]").forEach(el=>{if(el.type==="checkbox")el.checked=false;else el.value="";});
     const last=document.getElementById("fbUnifiedLastCheck"); if(last) last.value="";
     const next=document.getElementById("fbUnifiedNextCheck"); if(next) next.value="";
     const period=document.querySelector('#fbUnifiedPanel [data-fb-key="Perioda kontrol"]'); if(period) period.value="12";
@@ -2325,7 +2337,14 @@ window.szzRestoreNormalDrawerSnapshot = window.szzRestoreNormalDrawerSnapshot ||
       });
     }
     control.dataset.newKey=key;
-    wrap.append(sourceNode("label",{text:label}),control);
+    if(options.inputType==="checkbox"){
+      control.value="ano";
+      control.style.width="20px";control.style.height="20px";
+      wrap.style.display="flex";wrap.style.alignItems="center";wrap.style.gap="10px";
+    }
+    const caption=sourceNode("label",{text:label});
+    if(options.id) caption.htmlFor=options.id;
+    wrap.append(caption,control);
     return wrap;
   }
 
@@ -2351,6 +2370,7 @@ window.szzRestoreNormalDrawerSnapshot = window.szzRestoreNormalDrawerSnapshot ||
       sourceNewKeyField("Kontakt","Kontakt",{value:data.contact}),
       sourceNewKeyField("Popis zdroje","Popis_zdroje",{full:true,id:"addSourceType",placeholder:"např. PS 20 000/3f - 45 min."}),
       sourceNewKeyField("Výrobní číslo","Zdroj",{full:true,id:"addSourceSerial",placeholder:"výrobní číslo zdroje"}),
+      sourceNewKeyField("Rozvaděč RPO","Rozvaděč RPO",{full:true,id:"addSourceRpo",inputType:"checkbox"}),
       sourceNewKeyField("Poslední kontrola","Poslední_kontrola",{inputType:"date",value:data.lastCheck}),
       sourceNewKeyField("Příští kontrola","Příští_kontrola",{inputType:"date",value:data.nextCheck}),
       sourceNewKeyField("Perioda kontrol","Perioda kontrol",{type:"select",value:period,options:[
@@ -2450,7 +2470,7 @@ window.szzRestoreNormalDrawerSnapshot = window.szzRestoreNormalDrawerSnapshot ||
     const raw = {};
     document.querySelectorAll("#newSiteOnlyCard [data-new-key]").forEach(el=>{
       const key = el.dataset.newKey;
-      const value = cleanSource(el.value);
+      const value = el.type==="checkbox" ? (el.checked ? "ano" : "ne") : cleanSource(el.value);
       if(key && value) raw[key] = value;
     });
     if(typeof window.applyWatchSelfAliases === "function"){
