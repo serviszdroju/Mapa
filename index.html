@@ -251,7 +251,7 @@ try{
 <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
 <script defer src="./vendor/leaflet/leaflet.js"></script>
 
-  <script type="module" crossorigin src="./assets/index-DyCqxIl6.js"></script>
+  <script type="module" crossorigin src="./assets/index-DfoBMmpM.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-no-mail-13e803797a47.css">
 <link rel="stylesheet" href="./assets/point-panel-e70f3f8f57f6.css">
 <link rel="stylesheet" href="./assets/protocol-required-48d2f1379701.css">
@@ -500,6 +500,7 @@ try{
           <option value="lift">zdroj byl odzkoušen výtahem</option>
           <option value="ventilation">zdroj byl odzkoušen odvětráním</option>
           <option value="empty">zdroj byl odzkoušen na prázdno</option>
+          <option value="other">zdroj byl odzkoušen jiným zařízením</option>
         </select>
       </div>
     </div>
@@ -684,13 +685,14 @@ Protokol na: ..."></textarea>
     <textarea id="officialOperatorData" placeholder="Název, adresa, PSČ, IČO, DIČ..."></textarea>
     <label>b) Adresa objektu kde je PBZ umístěno</label>
     <textarea id="officialObjectData" placeholder="Název objektu, ulice, město, PSČ..."></textarea>
-    <label>f) Výrobce PBZ</label>
-    <select id="officialManufacturerSelect">
+    <label for="officialManufacturerData">f) Výrobce PBZ</label>
+    <select id="officialManufacturerSelect" aria-label="Předvolba výrobce PBZ">
       <option value="astip">Astip</option>
       <option value="tipo">TiPO</option>
       <option value="szz">Servis záložních zdrojů</option>
+      <option value="custom">Údaje z protokolu</option>
     </select>
-    <textarea id="officialManufacturerData" style="display:none"></textarea>
+    <textarea id="officialManufacturerData" placeholder="Název výrobce, adresa, IČ, DIČ..."></textarea>
     <button class="secondary" type="button" id="saveOfficialProtocolDataBtn">Uložit data provozovatele</button>
   </div>
   <div class="official-protocol-note-wrap">
