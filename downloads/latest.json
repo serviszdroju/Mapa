@@ -1,12 +1,12 @@
 {
   "channel": "release",
-  "versionCode": 171,
-  "versionName": "1.2.69-protocol-schedule",
+  "versionCode": 237,
+  "versionName": "1.2.135-sync-response-qa",
   "minSdk": 26,
-  "apkFile": "szz-mapa-tablet-1.2.69-protocol-schedule.apk",
-  "apkUrl": "https://serviszdroju.github.io/Mapa/downloads/szz-mapa-tablet-1.2.69-protocol-schedule.apk",
-  "sha256": "02a6c4a04c36706f4a5825a589edae360b13cc213aca6b0106118bbc0ba03c78",
-  "sizeBytes": 22213109,
-  "createdAt": "2026-12-15T20:58:49Z",
+  "apkFile": "szz-mapa-tablet-1.2.135-sync-response-qa.apk",
+  "apkUrl": "https://serviszdroju.github.io/Mapa/downloads/szz-mapa-tablet-1.2.135-sync-response-qa.apk",
+  "sha256": "eb919a813dd38f618ae5a6700a6cbd30c312f6772830bd284b632155f6a648c0",
+  "sizeBytes": 22708619,
+  "createdAt": "2026-12-19T08:37:16Z",
   "published": true
 }
